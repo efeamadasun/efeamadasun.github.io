@@ -154,7 +154,7 @@ main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position
 .post figure img { display: block; max-width: 100%; height: auto; background: #fff; padding: 14px; }
 .post figcaption { margin-top: .7em; font-size: 16px; font-weight: 600; }
 .post h1:has(+ time) { margin-bottom: .35em; }
-.post time { display: block; margin-bottom: 2.4em; font-size: 16px; font-weight: 600; }
+.post time { display: block; margin-bottom: 2.75em; font-size: 16px; font-weight: 600; }
 .clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .numeral::before { content: attr(data-n); }
 .numeral { position: absolute; right: -.04em; bottom: -.1em; font-size: min(62vw, 780px); font-weight: 800; line-height: .8; letter-spacing: -.07em; color: color-mix(in srgb, var(--ink) 7%, var(--bg)); user-select: none; }
