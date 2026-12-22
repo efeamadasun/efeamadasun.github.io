@@ -22,8 +22,8 @@ const url = `https://efeamadasun.com/${post.id}/`;
   <div class="clip" aria-hidden="true"><div class="numeral" data-n={pad(post.data.number)}></div></div>
   <article class="post">
     <h1>{post.data.title}</h1>
-    <Fragment set:html={externalLinks(post.rendered.html)} />
     <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
+    <Fragment set:html={externalLinks(post.rendered.html)} />
     <Subscribe />
   </article>
   <nav class="foot" slot="foot" aria-label="More posts">

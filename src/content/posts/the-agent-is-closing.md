@@ -1,5 +1,5 @@
 ---
-number: 6
+number: 5
 title: "The agent is closing"
 date: 2026-12-08
 idea: I101

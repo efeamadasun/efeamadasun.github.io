@@ -1,5 +1,5 @@
 ---
-number: 5
+number: 4
 title: "The fence in the codebase"
 date: 2026-09-22
 idea: I007

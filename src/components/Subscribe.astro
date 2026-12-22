@@ -13,9 +13,32 @@ const show = newsletter.action || process.env.SHOW_DRAFTS === '1';
           <input id="email" type="email" name={newsletter.field} autocomplete="email" placeholder="you@example.com" aria-describedby="email-note" required />
           <button type="submit">Subscribe</button>
         </div>
-        <p id="email-note">Just the posts. Unsubscribe any time.</p>
+        <p id="email-note" role="status">Just the posts. Unsubscribe any time.</p>
       </form>
     )}
     {!compact && <p>{show ? 'Prefer a feed reader?' : 'Want the next one?'} <a href="/rss.xml">Follow by RSS</a>.</p>}
   </section>
 )}
+<script>
+  // Signs up without leaving the page. If the provider can't be reached this way, the form is sent the ordinary way instead.
+  const form = document.querySelector<HTMLFormElement>('.subscribe form[action]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const note = form.querySelector('p')!, button = form.querySelector('button')!;
+    button.disabled = true;
+    note.textContent = 'Sending...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const { status } = await res.json();
+      if (status === 'success') {
+        form.reset();
+        note.textContent = 'Almost there. Check your inbox and confirm your email address.';
+      } else if (status === 'failed') {
+        note.textContent = "That didn't work. Please check the address and try again.";
+      } else throw new Error(status);
+    } catch {
+      form.submit();
+    }
+    button.disabled = false;
+  });
+</script>

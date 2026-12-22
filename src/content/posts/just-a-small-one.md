@@ -1,5 +1,5 @@
 ---
-number: 8
+number: 7
 title: "Just a small one"
 date: 2026-12-22
 draft: true

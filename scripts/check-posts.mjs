@@ -23,10 +23,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
   const figures = body.match(FIGURE) ?? [];
   const errors = [];
   const get = (k) => head.match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].trim();
-  const n = Number(get('number'));
+  const n = Number(get('number') ?? NaN);
   const count = words(body);
   if (!/^[a-z0-9-]+\.md$/.test(file) || RESERVED.includes(file.slice(0, -3))) errors.push('file name must be lowercase-with-hyphens and not a reserved page');
-  if (!n) errors.push('number missing');
+  if (!Number.isInteger(n)) errors.push('number missing');
   if (seen.has(n)) errors.push(`number ${n} already used by ${seen.get(n)}`);
   seen.set(n, file);
   if (count > 300) errors.push(`${count} words, the limit is 300`);

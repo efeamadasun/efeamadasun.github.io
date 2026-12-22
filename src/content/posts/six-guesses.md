@@ -1,5 +1,5 @@
 ---
-number: 7
+number: 6
 title: "Six guesses"
 date: 2026-12-15
 draft: true

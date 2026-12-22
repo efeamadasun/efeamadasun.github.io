@@ -140,6 +140,7 @@ main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position
 .subscribe input { flex: 1 1 220px; min-width: 0; padding: .6em .75em; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; }
 .subscribe input::placeholder { color: var(--ink); opacity: .7; }
 .subscribe button { padding: .6em 1.1em; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+.subscribe button:disabled { opacity: .6; cursor: default; }
 .subscribe :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .compact { position: relative; z-index: 1; max-width: 25em; margin: 0 0 2.6em; font-size: 17px; }
 .compact .row { flex-wrap: nowrap; }
@@ -152,7 +153,8 @@ main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position
 .post figure svg .solid { fill: currentColor; }
 .post figure img { display: block; max-width: 100%; height: auto; background: #fff; padding: 14px; }
 .post figcaption { margin-top: .7em; font-size: 16px; font-weight: 600; }
-.post time { display: block; margin-top: 2.4em; font-size: 16px; font-weight: 600; }
+.post h1:has(+ time) { margin-bottom: .35em; }
+.post time { display: block; margin-bottom: 2.4em; font-size: 16px; font-weight: 600; }
 .clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .numeral::before { content: attr(data-n); }
 .numeral { position: absolute; right: -.04em; bottom: -.1em; font-size: min(62vw, 780px); font-weight: 800; line-height: .8; letter-spacing: -.07em; color: color-mix(in srgb, var(--ink) 7%, var(--bg)); user-select: none; }

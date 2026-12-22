@@ -6,14 +6,14 @@ import { contact } from '../lib/site.mjs';
 // The address is kept in two pieces and joined in the browser, which is enough to stop most address collectors.
 const [user, host] = contact.split('@');
 ---
-<Base title="About Efe Amadasun" description="Efe Amadasun makes software and writes short posts about what the work teaches him." {...palettes[10]}>
+<Base title="About Efe Amadasun" description="Efe Amadasun makes software and writes down the lessons worth remembering." {...palettes[10]}>
   <article class="post">
     <h1>Hello, I'm Efe.</h1>
     <p>I make software, some of it by typing and some of it by prompting. Getting a product out the door takes more than code, so I wear whichever hat is missing that day.</p>
-    <p>I've spent the last decade working on large HR software, the kind people only notice when it breaks and they can't get paid 😅.</p>
-    <p>Most of what I know came from things going wrong. This site is where I capture the lessons that actually stuck.</p>
-    <p>I have a BSc and an MSc in computer science, and hobbies that change too often to list.</p>
-    <p>You can find me on <Ext href="https://www.linkedin.com/in/efeamadasun" rel="me noopener">LinkedIn</Ext>, or {host && <span class="mail" hidden><a href="/about/" data-u={user} data-h={host}>email me</a></span>}<span class="words">write to me: my first and last name, no space, at gmail.com</span>.</p>
+    <p>I've spent over 15 years working on large-scale software, mostly in the HR space. It's the kind of software people only notice when it breaks and they can't get paid 😅.</p>
+    <p>I've learned many things the hard way: by building things, breaking things, and occasionally figuring out why they broke. This site is where I write down the lessons worth remembering.</p>
+    <p>I have a BSc and an MSc in computer science. Outside of software, I tend to pick up hobbies, get obsessed with them for a while, and move on to something else.</p>
+    <p>You can find me on <Ext href="https://www.linkedin.com/in/efeamadasun" rel="me noopener">LinkedIn</Ext> or {host && <span class="mail" hidden><a href="/about/" data-u={user} data-h={host}>drop me an email</a></span>}<span class="words">drop me an email: my first and last name, no space, at gmail.com</span>.</p>
   </article>
 </Base>
 <script>

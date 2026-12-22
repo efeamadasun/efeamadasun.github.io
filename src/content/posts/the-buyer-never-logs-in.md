@@ -1,5 +1,5 @@
 ---
-number: 4
+number: 3
 title: "The buyer never logs in"
 date: 2026-05-12
 idea: I008

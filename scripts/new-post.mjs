@@ -12,8 +12,8 @@ const title = get('title');
 if (!title) { console.error('The draft needs front matter with a title.'); process.exit(1); }
 
 const dir = new URL('../src/content/posts/', import.meta.url);
-const numbers = readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => Number(readFileSync(new URL(f, dir), 'utf8').match(/^number:\s*(\d+)/m)?.[1] ?? 0));
-const number = Math.max(0, ...numbers) + 1;
+const numbers = readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => Number(readFileSync(new URL(f, dir), 'utf8').match(/^number:\s*(\d+)/m)?.[1] ?? -1));
+const number = Math.max(-1, ...numbers) + 1; // the first post is 0;
 const slug = get('slug') ?? title.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
 const out = new URL(`${slug}.md`, dir);
 if (existsSync(out)) { console.error(`${slug}.md already exists. Edit it, or set a different slug.`); process.exit(1); }

@@ -1,5 +1,5 @@
 ---
-number: 3
+number: 2
 title: "Nobody said faster horses"
 date: 2026-02-10
 idea: I002
