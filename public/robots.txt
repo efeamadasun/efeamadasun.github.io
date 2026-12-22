@@ -1,0 +1,6 @@
+# Everyone is welcome, search engines and AI agents included.
+# Plain-text versions of every post: https://efeamadasun.com/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://efeamadasun.com/sitemap-index.xml

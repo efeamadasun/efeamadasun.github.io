@@ -1,0 +1,33 @@
+---
+import Subscribe from '../components/Subscribe.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, colours, pad, isoDate } from '../lib/posts';
+import { externalLinks, summary } from '../lib/text.mjs';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const description = summary(post.body);
+const url = `https://efeamadasun.com/${post.id}/`;
+---
+<Base title={post.data.title} description={description} {...colours(post)} image={post.id} article={isoDate(post.data.date)} markdown={`/${post.id}.md`}
+  data={{
+    '@type': 'BlogPosting', headline: post.data.title, description, url, mainEntityOfPage: url, inLanguage: 'en',
+    datePublished: isoDate(post.data.date), dateModified: isoDate(post.data.updated ?? post.data.date),
+    image: `https://efeamadasun.com/og/${post.id}.png`,
+    author: { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.com/about/' },
+  }}>
+  <div class="clip" aria-hidden="true"><div class="numeral" data-n={pad(post.data.number)}></div></div>
+  <article class="post">
+    <h1>{post.data.title}</h1>
+    <Fragment set:html={externalLinks(post.rendered.html)} />
+    <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
+    <Subscribe />
+  </article>
+  <nav class="foot" slot="foot" aria-label="More posts">
+    {older ? <a href={`/${older.id}/`} rel="prev">← {older.data.title}</a> : <span></span>}
+    {newer ? <a href={`/${newer.id}/`} rel="next">{newer.data.title} →</a> : <a href="/">All posts</a>}
+  </nav>
+</Base>

@@ -1,0 +1,36 @@
+---
+// The drawing in the corner of the home page: a keyboard in ruler-thin lines. The blue space bar opens a random post.
+// Without scripts it opens the newest one.
+const { fallback } = Astro.props;
+const P = 78, K = 66;
+const rows = [['1234567890-=', 0], ['QWERTYUIOP[]', 0.5], ["ASDFGHJKL;'", 0.75], ['ZXCVBNM,./', 1.25]] as const;
+const keys = rows.flatMap(([r, off], y) => [...r].map((k, x) => ({ k, x: (x + 1 + off) * P, y: y * P })));
+const wide = [[0, 0, 1], [0, 1, 1.5], [0, 2, 1.75], [0, 3, 2.25], [0, 4, 1], [1, 4, 1], [2, 4, 1.25], [8.75, 4, 1.25]];
+---
+<svg class="desk" viewBox="0 0 900 700">
+  <g transform="translate(195 60) rotate(17)">
+    <g aria-hidden="true">
+    <rect class="body" x="-40" y="-40" width="1240" height="900" rx="34" />
+    <g class="keys">
+      {wide.map(([x, y, w]) => <rect x={x * P} y={y * P} width={w * P - (P - K)} height={K} rx="9" />)}
+      {keys.map(({ x, y }) => <rect x={x} y={y} width={K} height={K} rx="9" />)}
+      <rect x={3.4 * P} y={5.35 * P} width={5.2 * P} height="300" rx="16" />
+    </g>
+    <g class="letters">{keys.map(({ k, x, y }) => <text x={x + 13} y={y + 27}>{k}</text>)}</g>
+    </g>
+    <a class="lucky" href={fallback}>
+      <title>Opens a random post</title>
+      <rect x={3.25 * P} y={4 * P} width={5.5 * P - (P - K)} height={K} rx="9" />
+      <text x={6 * P - 6} y={4 * P + K / 2} text-anchor="middle" dominant-baseline="central">Feeling lucky?</text>
+    </a>
+  </g>
+</svg>
+<script>
+  const key = document.querySelector('.lucky');
+  let last = '';
+  key?.addEventListener('click', () => {
+    // Every post counts, including the ones in closed years. Never the same one twice in a row.
+    const all = [...document.querySelectorAll('.ruler li a')].map((a) => a.getAttribute('href')!).filter((h) => h !== last);
+    if (all.length) key.setAttribute('href', (last = all[Math.floor(Math.random() * all.length)]));
+  });
+</script>

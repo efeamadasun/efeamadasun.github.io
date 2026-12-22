@@ -1,0 +1,49 @@
+---
+import Ext from '../components/Ext.astro';
+import Base from '../layouts/Base.astro';
+import { palettes } from '../lib/palettes.mjs';
+import { goatcounter, legal, legalReady, newsletter } from '../lib/site.mjs';
+
+export function getStaticPaths() {
+  if (!legalReady && process.env.SHOW_DRAFTS !== '1') return [];
+  return ['impressum', 'privacy'].map((page) => ({ params: { legal: page } }));
+}
+const page = Astro.params.legal;
+const show = (key, hint) => legal[key] || `(${hint} goes here)`;
+const [user, host] = legal.email.split('@');
+const emailsOn = newsletter.action || process.env.SHOW_DRAFTS === '1';
+---
+{page === 'impressum' ? (
+  <Base title="Impressum" description="Legal notice for efeamadasun.com, with contact details for Efe Amadasun." {...palettes[10]}>
+    <article class="post legal">
+      <h1>Impressum</h1>
+      <p>Angaben gemäß § 5 DDG (legal notice under German law)</p>
+      <p>{legal.name}<br />{show('address', 'postal address')}</p>
+      <p>
+        Email: {host ? <span>{user}<span style="display:none">.no-spam</span>@{host}</span> : show('email', 'contact email')}<br />
+        Phone: {show('phone', 'phone number')}
+      </p>
+      <p>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV (responsible for the content): {legal.name}, address as above.</p>
+    </article>
+  </Base>
+) : (
+  <Base title="Privacy" description="What efeamadasun.com knows about its visitors, which is very little: no cookies and no ads." {...palettes[10]}>
+    <article class="post legal">
+      <h1>Privacy</h1>
+      <p>This site sets no cookies and stores nothing on your device, which is why it doesn't show you a cookie banner. It has {goatcounter ? 'simple visitor counts, no ads' : 'no analytics and no ads'}, and its fonts are served from the site itself.</p>
+      <h2>Who is responsible</h2>
+      <p>{legal.name}. The full contact details are in the <a href="/impressum/">Impressum</a>.</p>
+      <h2>When you visit</h2>
+      <p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, and may process them in the United States. The legal basis is a legitimate interest in running a safe website (Art. 6(1)(f) GDPR). Details are in the <Ext href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</Ext>.</p>
+      {goatcounter && <h2>Visitor counts</h2>}
+      {goatcounter && <p>I use GoatCounter to see which posts get read. It counts the page, the site you came from, your approximate location, language, browser, system and screen width, added up so that no row points to a person. To avoid counting you twice, it keeps your IP address and browser details in memory for up to 8 hours and doesn't store them. The legal basis is a legitimate interest in knowing what is read (Art. 6(1)(f) GDPR). Details are in the <Ext href="https://www.goatcounter.com/help/privacy">GoatCounter privacy policy</Ext>.</p>}
+      {emailsOn && <h2>If you subscribe by email</h2>}
+      {emailsOn && <p>Your email address goes to {newsletter.provider || '(newsletter provider goes here)'}, which stores it and sends the emails. You confirm it first. It's used to send you new posts. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it with the unsubscribe link in every email, and your address is then no longer used.</p>}
+      <h2>If you write to me</h2>
+      <p>I use your message and address to reply, and keep them only as long as the conversation needs. The legal basis is a legitimate interest in answering you (Art. 6(1)(f) GDPR).</p>
+      <h2>Your rights</h2>
+      <p>You can ask what is stored about you, and have it corrected, deleted, restricted or handed over. You can object to its use. You can also complain to the data protection authority where you live or work.</p>
+      <time datetime="2026-12-22">Last changed 2026-12-22</time>
+    </article>
+  </Base>
+)}

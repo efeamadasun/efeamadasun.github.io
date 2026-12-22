@@ -1,0 +1,55 @@
+---
+import '../styles.css';
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { goatcounter, legalReady, role } from '../lib/site.mjs';
+const showLegal = legalReady || process.env.SHOW_DRAFTS === '1';
+const { title, description, bg, ink, image = 'home', article, data, markdown, noindex } = Astro.props;
+// Dark or light background, used to choose the code colours.
+const [r, g, b] = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16));
+const tone = 0.299 * r + 0.587 * g + 0.114 * b < 128 ? 'dark' : 'light';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const picture = new URL(`/og/${image}.png`, Astro.site);
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" style={`--bg:${bg};--ink:${ink}`} data-tone={tone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Efe Amadasun" />
+    <meta name="theme-color" content={bg} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Efe Amadasun" href="/rss.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <meta property="og:site_name" content="Efe Amadasun" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {article && <meta property="article:published_time" content={article} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {data && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')} />}
+    <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <nav class="links" aria-label="Site"><a href="/" aria-current={here === '/' ? 'page' : undefined}>Posts</a><a href="/about/" aria-current={here === '/about/' ? 'page' : undefined}>About</a><a href="/rss.xml">RSS</a></nav>
+      <a class="me" href="/about/"><span><b>Efe Amadasun</b> <small>{role}</small></span><img src="/avatar.webp" width="52" height="52" alt="" /></a>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <slot name="foot" />
+    {showLegal && <footer class="legal-links"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a></footer>}
+    {goatcounter && <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}></script>}
+  </body>
+</html>

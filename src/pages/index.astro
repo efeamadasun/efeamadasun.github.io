@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Desk from '../components/Desk.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getPosts, colours, pad, monthName } from '../lib/posts';
+import { home } from '../lib/palettes.mjs';
+import { tagline } from '../lib/site.mjs';
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const count = (year) => {
+  const n = posts.filter((p) => p.data.date.getUTCFullYear() === year).length;
+  return `${n} ${n === 1 ? 'post' : 'posts'}`;
+};
+const me = { '@type': 'Person', name: 'Efe Amadasun', url: 'https://efeamadasun.com/about/', jobTitle: 'Software Engineer', sameAs: ['https://www.linkedin.com/in/efeamadasun'] };
+---
+<Base title="Efe Amadasun: notes on software" description={`${tagline} What the work teaches, including the parts I got wrong. By Efe Amadasun.`} {...home}
+  data={{ '@type': 'Blog', name: 'Efe Amadasun', description: tagline, url: 'https://efeamadasun.com/', inLanguage: 'en', author: me }}>
+  <h1 class="tagline">{tagline}</h1>
+  <Subscribe compact />
+  <div class:list={['ruler', { hundreds: posts[0]?.data.number > 99 }]}>
+    {/* The two newest years start open. Older ones start closed, but stay in the page, so search engines and the browser's own search still find them. */}
+    {years.map((year, y) => (
+      <details open={y < 2}>
+        <summary>
+          <svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" /></svg>
+          <h2>{year}</h2>
+          <span class="count">{count(year)}</span>
+        </summary>
+        <ol reversed>
+          {posts.filter((p) => p.data.date.getUTCFullYear() === year).map((p, i, list) => {
+            const c = colours(p);
+            const month = monthName(p.data.date);
+            // The month shows once, beside its newest post. Screen readers still hear it on every post.
+            const repeat = i > 0 && monthName(list[i - 1].data.date) === month;
+            return (
+              <li value={p.data.number}>
+                <span class="m"><span class:list={[repeat && 'sr']}>{month.slice(0, 3)}<span class="sr">{month.slice(3)}</span></span></span>
+                <span class="tick" aria-hidden="true"></span>
+                <span class="n">{pad(p.data.number)}</span>
+                <span class="t"><a href={`/${p.id}/`} style={`--c:${c.bg};--k:${c.ink}`}>{p.data.title}</a></span>
+              </li>
+            );
+          })}
+        </ol>
+      </details>
+    ))}
+  </div>
+  {posts[0] && <Desk fallback={`/${posts[0].id}/`} />}
+</Base>

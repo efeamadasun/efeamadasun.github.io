@@ -1,0 +1,176 @@
+@import '@fontsource-variable/manrope/wght.css';
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--ink);
+  font: 400 clamp(18px, 1.05rem + 0.45vw, 23px)/1.5 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  overflow-x: clip;
+}
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .07em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 9; padding: 14px 20px; background: var(--ink); color: var(--bg); font-weight: 700; }
+.skip:focus { left: 0; }
+main:focus { outline: 0; }
+.ext::after { content: '\2197' / ''; margin-left: .12em; font-size: .8em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--ink); color: var(--bg); }
+
+.top, .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding: 20px clamp(18px, 4vw, 56px); font-size: 17px; font-weight: 600; }
+.top a, .foot a { text-decoration: none; padding: 8px 0; }
+.top a:hover, .foot a:hover { text-decoration: underline; }
+.top { align-items: center; flex-wrap: nowrap; }
+.links { display: flex; gap: clamp(12px, 3vw, 24px); }
+.links [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.me { display: flex; align-items: center; gap: 12px; line-height: 1.2; text-align: right; }
+.me b { display: block; font-weight: 750; }
+.me small { display: block; font-size: 14px; font-weight: 450; color: color-mix(in srgb, var(--ink) 74%, var(--bg)); }
+.me img { flex: none; border-radius: 50%; background: #c4b5fd; }
+.top .me:hover { text-decoration: none; }
+.me:hover b { text-decoration: underline; }
+main { flex: 1; padding: clamp(30px, 7vh, 80px) clamp(18px, 4vw, 56px); position: relative; }
+
+/* Pages fade into each other's colours instead of snapping. */
+@view-transition { navigation: auto; }
+
+.tagline { position: relative; z-index: 1; max-width: 17em; margin: 0 0 1em; font-size: clamp(24px, 1.1rem + 1.4vw, 38px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+
+/* The home page is a ruler. --mm is one small mark, and every height below is a whole number of them,
+   so each thick line always lands exactly on a mark. A one-line post is ten marks tall.
+   A year gets the long line, a post gets the short one, and the ruler runs from the newest year to the first post. */
+.ruler { --mm: 5px; --edge: clamp(52px, 13vw, 92px); --rail: clamp(34px, 7vw, 58px); position: relative; z-index: 1; }
+@media (min-width: 700px) { .ruler { --mm: 6px; } }
+.ruler summary, .ruler li { position: relative; }
+.ruler summary::before, .ruler li::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--edge); width: 10px; border-left: 2px solid; background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px var(--mm)); opacity: .6; }
+.ruler details:first-of-type summary::before { top: calc(5 * var(--mm)); }
+.ruler details:last-of-type:not([open]) summary::before { bottom: calc(5 * var(--mm)); }
+.ruler details:last-of-type li:last-child::before { bottom: auto; height: calc(5 * var(--mm)); }
+.ruler h2 { height: calc(10 * var(--mm)); margin: 0; font-size: clamp(19px, 1.05rem + .5vw, 24px); font-weight: 700; line-height: calc(10 * var(--mm)); }
+.ruler summary::after, .ruler .tick::before { content: ''; position: absolute; left: var(--edge); top: calc(5 * var(--mm) - 1px); height: 3px; background: currentColor; }
+.ruler summary::after { width: calc(var(--rail) + 6px); }
+/* A year opens and closes. Its clickable part is the year and its long line, not the whole row. */
+.ruler summary { width: max-content; height: calc(10 * var(--mm)); min-width: calc(var(--edge) + var(--rail) + 6px); list-style: none; cursor: pointer; }
+.ruler summary::-webkit-details-marker { display: none; }
+.ruler summary:focus-visible { outline-offset: 0; }
+.ruler summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.chevron { position: absolute; left: -17px; top: calc(5 * var(--mm) - 5px); width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s ease-out; }
+.ruler details[open] .chevron { transform: rotate(90deg); }
+.ruler .count { position: absolute; left: calc(var(--edge) + var(--rail) + 18px); top: 0; font-size: 16px; font-weight: 600; line-height: calc(10 * var(--mm)); white-space: nowrap; }
+.ruler details[open] .count { display: none; }
+@supports (interpolate-size: allow-keywords) {
+  .ruler { interpolate-size: allow-keywords; }
+  .ruler details::details-content { height: 0; overflow: clip; overflow-clip-margin: 6px; transition: height .28s ease-out, content-visibility .28s allow-discrete; }
+  .ruler details[open]::details-content { height: auto; }
+}
+.ruler .tick::before { width: calc(var(--rail) - 12px); transform-origin: left; transform: scaleX(.62); transition: transform .18s ease-out; }
+.ruler ol { list-style: none; margin: 0; padding: 0; }
+.ruler li { display: grid; grid-template-columns: var(--edge) var(--rail) 1.75em minmax(0, 1fr); align-items: start; padding: calc(2 * var(--mm)) 0; font-size: clamp(21px, 1.02rem + 1.35vw, 32px); font-weight: 650; line-height: calc(6 * var(--mm)); letter-spacing: -.015em; }
+.ruler details:not(:last-of-type) li:last-child { padding-bottom: calc(7 * var(--mm)); }
+.ruler .m { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.ruler .n { font-variant-numeric: tabular-nums; }
+.ruler .t { text-wrap: balance; }
+.ruler a { padding: .04em .22em .1em; margin-left: -.22em; text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ruler a:visited { color: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
+/* Pointing at a title marks it in that post's own colours and slides its tick out. The page itself stays still. */
+.ruler a:is(:hover, :focus-visible) { background: var(--c); color: var(--k); box-shadow: 0 0 0 2px var(--ink); }
+.ruler li:has(a:is(:hover, :focus-visible)) .tick::before { transform: scaleX(1); }
+.ruler a:focus-visible { outline-offset: 0; }
+/* The drawing sits in the corner on wide screens and after the list on narrow ones. */
+.desk { display: block; width: min(125%, 520px); height: auto; margin: 2.5em 0 0 max(-14%, calc(100% - 520px)); overflow: visible; fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.desk .body, .desk .keys { stroke-width: 2; stroke: color-mix(in srgb, var(--ink) 32%, var(--bg)); }
+.desk .letters { stroke: none; fill: color-mix(in srgb, var(--ink) 42%, var(--bg)); font-size: 18px; font-weight: 600; }
+.lucky { pointer-events: auto; cursor: pointer; stroke: none; outline: none; transition: transform .1s ease-out; }
+.lucky rect { fill: #1440c4; transition: fill .15s; }
+.lucky text { fill: #fff; font-size: 40px; font-weight: 700; letter-spacing: -.02em; }
+.lucky:hover rect { fill: #0c2c8c; }
+.lucky:active { transform: translateY(4px); }
+.lucky:focus-visible rect { stroke: var(--ink); stroke-width: 7; }
+@media (max-width: 999px) { main { overflow-x: clip; } .desk { overflow: hidden; mask-image: linear-gradient(#000 91%, transparent); } }
+@media (min-width: 1000px) {
+  .desk { position: fixed; right: 0; bottom: 0; width: min(47vw, 84vh, 760px); margin: 0; }
+  .ruler { max-width: 50vw; }
+}
+.ruler.hundreds li { grid-template-columns: var(--edge) var(--rail) 2.35em minmax(0, 1fr); }
+
+
+.post { position: relative; z-index: 1; max-width: 34em; }
+.post h1 { margin: 0 0 .85em; font-size: clamp(36px, 1.4rem + 4.2vw, 76px); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.post p { margin: 0 0 1em; text-wrap: pretty; }
+/* Highlight: <mark> for a phrase, a blockquote for a whole passage. */
+.post mark { background: var(--ink); color: var(--bg); padding: .04em .28em .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.post blockquote { margin: 1.5em 0; padding: .9em 1.1em 1em; background: var(--ink); color: var(--bg); font-size: 1.28em; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.post blockquote p:last-child { margin: 0; }
+.post del::before { content: ' [struck out: '; position: absolute; clip-path: inset(50%); }
+.post del::after { content: '] '; position: absolute; clip-path: inset(50%); }
+.post del { opacity: .75; text-decoration-thickness: .1em; }
+
+/* Code: coloured by language, on a panel tinted by the post's own colour. */
+.post pre { --panel: color-mix(in srgb, var(--bg) 14%, #fff); position: relative; margin: 1.5em 0; padding: 2.9em 1.2em 1.2em; overflow-x: auto; background: var(--panel) !important; color: var(--shiki-light); font: 500 clamp(14px, .78em, 17px)/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+.post pre span { color: var(--shiki-light); }
+[data-tone='dark'] .post pre { --panel: color-mix(in srgb, var(--bg) 32%, #06080d); color: var(--shiki-dark); }
+[data-tone='dark'] .post pre span { color: var(--shiki-dark); }
+.post pre::before { content: attr(data-language); position: absolute; left: 1.4em; top: 1em; font: 600 14px/1 'Manrope Variable', 'Manrope', system-ui, sans-serif; opacity: .8; }
+.post pre[data-language='ts']::before { content: 'TypeScript'; }
+.post pre[data-language='js']::before { content: 'JavaScript'; }
+.post pre[data-language='python']::before { content: 'Python'; }
+.post pre[data-language='sql']::before { content: 'SQL'; }
+.post pre[data-language='java']::before { content: 'Java'; }
+.post pre[data-language='yaml']::before { content: 'YAML'; }
+.post :not(pre) > code { padding: .08em .3em; background: color-mix(in srgb, var(--ink) 13%, var(--bg)); font: 500 .86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Footnotes */
+.post sup { line-height: 0; font-size: .68em; font-weight: 700; }
+.post sup a { padding: .3em .2em; text-decoration: none; }
+.post sup a:hover { text-decoration: underline; }
+.post .footnotes { margin-top: 2.6em; padding-top: 1.1em; border-top: 2px solid; font-size: 16px; }
+.post .footnotes h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.post .footnotes ol { margin: 0; padding-left: 1.3em; }
+.post .footnotes p { margin: 0 0 .5em; }
+.post li:target { outline: 2px solid; outline-offset: 5px; }
+
+.legal { font-size: 18px; }
+.legal h2 { margin: 1.6em 0 .3em; font-size: 1.15em; line-height: 1.25; }
+.legal-links { display: flex; gap: 20px; padding: 0 clamp(18px, 4vw, 56px) 18px; font-size: 14px; }
+.legal-links a { padding: 6px 0; }
+
+.subscribe { margin-top: 3em; }
+.subscribe label { display: block; margin-bottom: .5em; font-weight: 700; }
+.subscribe .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.subscribe input { flex: 1 1 220px; min-width: 0; padding: .6em .75em; border: 2px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: inherit; }
+.subscribe input::placeholder { color: var(--ink); opacity: .7; }
+.subscribe button { padding: .6em 1.1em; border: 2px solid var(--ink); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+.subscribe :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.compact { position: relative; z-index: 1; max-width: 25em; margin: 0 0 2.6em; font-size: 17px; }
+.compact .row { flex-wrap: nowrap; }
+.compact input { flex-basis: 0; background: var(--bg); }
+.compact p { margin: .6em 0 0; font-size: 15px; }
+.post .subscribe p { margin: .7em 0 0; font-size: 16px; }
+.post figure { margin: 1.6em 0; }
+.post figure svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.post figure svg text { fill: currentColor; stroke: none; font: 600 17px 'Manrope Variable', 'Manrope', system-ui, sans-serif; }
+.post figure svg .solid { fill: currentColor; }
+.post figure img { display: block; max-width: 100%; height: auto; background: #fff; padding: 14px; }
+.post figcaption { margin-top: .7em; font-size: 16px; font-weight: 600; }
+.post time { display: block; margin-top: 2.4em; font-size: 16px; font-weight: 600; }
+.clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.numeral::before { content: attr(data-n); }
+.numeral { position: absolute; right: -.04em; bottom: -.1em; font-size: min(62vw, 780px); font-weight: 800; line-height: .8; letter-spacing: -.07em; color: color-mix(in srgb, var(--ink) 7%, var(--bg)); user-select: none; }
+
+@media (max-width: 600px) { .post figure svg text { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } *, ::details-content { transition: none !important; } }
+@media (forced-colors: active) { .post mark, .post blockquote { border: 1px solid; } }
+@media print { .top, .foot, .clip { display: none; } body { background: #fff; color: #000; } }
+@media (max-width: 600px) {
+  .top { gap: 4px 12px; font-size: 16px; }
+  .me { gap: 9px; }
+  .me img { width: 42px; height: 42px; }
+  .me b, .me small { white-space: nowrap; }
+  .me b { font-size: 15px; }
+  .me small { font-size: 12px; }
+  .ruler h2 { font-size: 17px; }
+  .chevron { left: -13px; width: 10px; height: 10px; }
+  .ruler .m { font-size: 15px; }
+}
+@media (max-width: 400px) { .me small { width: 8em; margin-left: auto; white-space: normal; } }
+@media (max-width: 350px) { .top { flex-wrap: wrap; } }

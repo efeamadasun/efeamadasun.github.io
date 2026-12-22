@@ -1,0 +1,4 @@
+---
+const { href, ...rest } = Astro.props;
+---
+<a href={href} class="ext" target="_blank" rel="noopener" {...rest}><slot /><span class="sr"> (opens in a new tab)</span></a>

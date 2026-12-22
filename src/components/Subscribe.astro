@@ -1,0 +1,21 @@
+---
+// "compact" is the home page version: one short row under the tagline.
+import { newsletter } from '../lib/site.mjs';
+const { compact = false } = Astro.props;
+const show = newsletter.action || process.env.SHOW_DRAFTS === '1';
+---
+{(show || !compact) && (
+  <section class:list={['subscribe', { compact }]} aria-label="Follow the blog">
+    {show && (
+      <form action={newsletter.action || undefined} method="post">
+        <label for="email">{compact ? 'Get new posts by email' : 'Get the next one by email'}</label>
+        <div class="row">
+          <input id="email" type="email" name={newsletter.field} autocomplete="email" placeholder="you@example.com" aria-describedby="email-note" required />
+          <button type="submit">Subscribe</button>
+        </div>
+        <p id="email-note">Just the posts. Unsubscribe any time.</p>
+      </form>
+    )}
+    {!compact && <p>{show ? 'Prefer a feed reader?' : 'Want the next one?'} <a href="/rss.xml">Follow by RSS</a>.</p>}
+  </section>
+)}
